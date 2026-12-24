@@ -11,24 +11,22 @@
 % -----------------------------------------------------------------------------
 \usepackage{booktabs}           % 高质量三线表
 \usepackage{enumerate}          % 列表自定义标号
-\usepackage{pifont}             % 圆圈数字符号（用于中文学术规范脚注）
-\usepackage[perpage]{footmisc}  % 脚注按页重新编号
+\usepackage{pifont}             % 圆圈数字符号（用于正文列项）
 \usepackage{caption}            % 图表标题格式定制
-\captionsetup{labelsep=quad}    % 图表标号与标题间距（空格分隔，去除冒号）
-
-% 脚注编号格式设置为带圈数字 ①、②、③
-\renewcommand{\thefootnote}{\ding{\numexpr171+\value{footnote}}}
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\DeclareCaptionLabelSeparator{qquad}{\qquad}
+\captionsetup{font=wuhao,labelsep=qquad,skip=6pt} % 五号字，标号与标题空两格，无冒号
 
 % -----------------------------------------------------------------------------
 % 论文元信息配置（根据个人及课程实际信息填报）
 % -----------------------------------------------------------------------------
-\term{2024-2025学年第二学期}
-\course{物流与供应链管理}
-\code{LOG30101}
-\teacher{任课教师姓名}
-\name{学生姓名}
-\stuid{2021000001}
-\class{物流管理21-1班}
+\term{}
+\course{}
+\code{}
+\teacher{}
+\name{}
+\stuid{}
+\class{}
 \score{}                         % 考核总分，由评阅教师填写
 \grader{}                        % 评分人，由评阅教师填写
 \papertitle{我国第三方物流存在的问题及改进} % 论文题目（参照附件3样例）
@@ -36,13 +34,18 @@
 % -----------------------------------------------------------------------------
 % 页眉页脚配置（参照附件3排版规范：正文页眉居中论文题目，页脚居中页码）
 % -----------------------------------------------------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.75pt}
 \makeatletter
-\fancyhead[C]{\zihao{-5}\songti \@papertitle}
+\fancypagestyle{body}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0.75pt}
+  \fancyhead[C]{\zihao{5}\songti \@papertitle}
+  \fancyfoot[C]{\zihao{5}\songti\thepage}}
 \makeatother
-\fancyfoot[C]{\zihao{-5}\rmfamily\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\zihao{5}\songti\thepage}}
 
 \begin{document}
 
@@ -64,8 +67,7 @@
 
 本文针对以上问题提出了解决方案，认为应该完善基础设施，加强信息化建设，并要建立物流联盟，提高企业的规格和信用度，同时注重培养物流人才，并适时发展第四方物流与绿色物流。
 
-\vspace{1\baselineskip}
-\noindent\textbf{关键词：}第三方物流\quad 中国物流业现状\quad 存在问题\quad 解决方法
+\textbf{关键词：}第三方物流\qquad 中国物流业现状\qquad 存在问题\qquad 解决方法
 \end{abstract}
 
 % 如课程要求附带英文摘要，可取消下行注释（CUFEpaper.cls已原生支持\makeenabstract）
@@ -85,7 +87,7 @@
 % -----------------------------------------------------------------------------
 \pagenumbering{arabic}
 \setcounter{page}{1}
-\pagestyle{fancy}
+\pagestyle{body}
 
 % 第一部分：我国第三方物流的概况（包含正文大标题、引言、一/二级标题、概念定义与列项）
 \input{sections/01_overview.tex}
@@ -99,9 +101,9 @@
 \input{sections/03_summary.tex}
 
 % -----------------------------------------------------------------------------
-% 5. 参考文献（参照附件3第5页 GB/T 7714 规范，紧随结论后呈现）
+% 5. 参考文献（单独一页，参照 GB/T 7714 规范）
 % -----------------------------------------------------------------------------
-\vspace{1.5\baselineskip}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{\texorpdfstring{\zihao{4}\bfseries 参考文献}{参考文献}}
 \nocite{*}
