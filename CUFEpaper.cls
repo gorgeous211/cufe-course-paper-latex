@@ -188,7 +188,7 @@
 \renewenvironment{abstract}{%
   \CUFEfixedleading
   \begin{center}
-    {\heiti\zihao{2}\CUFEfixedleading \@papertitle \par} % 论文标题，黑体二号
+    {\heiti\zihao{2}\linespread{1}\fontsize{\f@size}{30bp}\selectfont \@papertitle \par} % 论文标题，黑体二号，行距30bp
     \vspace{2\CUFE@line}
     {\zihao{3}\bfseries 内\quad 容\quad 摘\quad 要 \par} % 内容摘要，宋体三号加粗
     \vspace{\CUFE@line}
@@ -227,11 +227,11 @@
 
 % 一级标题目录样式
 \titlecontents{section}[0pt]{\addvspace{0pt}\filright\zihao{4}\bfseries\CUFEfixedleading}%
-  {\contentspush{\thecontentslabel\ }}{}{\titlerule*[6pt]{·}\contentspage}
+  {\contentspush{\thecontentslabel\ }}{}{\hspace{0.3em}\normalfont\titlerule*[4pt]{\raisebox{0.5ex}{.}}\contentspage}
 
 % 二级标题目录样式
 \titlecontents{subsection}[2em]{\addvspace{0pt}\filright\zihao{4}\CUFEfixedleading}%
-  {\contentspush{\thecontentslabel\ }}{}{\titlerule*[6pt]{·}\contentspage}
+  {\contentspush{\thecontentslabel\ }}{}{\hspace{0.3em}\normalfont\titlerule*[4pt]{\raisebox{0.5ex}{.}}\contentspage}
 
 % 条目内和相邻条目之间的行距均为 22 磅
 \renewcommand*\bibfont{\normalfont\normalsize\CUFEfixedleading}

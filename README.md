@@ -1,10 +1,6 @@
-# 中央财经大学课程论文 / 报告 LaTeX 模板
+# 中央财经大学课程论文 LaTeX 模板
 
-本项目已全面重构为标准、模块化的课程论文与学术报告 LaTeX 模板。
-
-> [!NOTE]
-> **致谢与上游项目声明**：  
-> 本项目基于 GitHub 开源项目 [connerald/CUFEpaper](https://github.com/connerald/CUFEpaper)（原作者：[@connerald](https://github.com/connerald)）进行重构与二次开发。
+本项目已全面重构为标准、模块化的课程论文 LaTeX 模板。
 
 ---
 
@@ -32,14 +28,19 @@
 cufe-course-paper-latex/
 ├── CUFEpaper.cls                    # 课程论文 LaTeX 文档类（基于 connerald/CUFEpaper，已按规范增强排版）
 ├── main.tex                         # 论文主工程文件（元信息、页眉页脚、封面、摘要、目录与章节加载）
+├── main.pdf                         # 预编译示例 PDF（共 7 页）
 ├── references.bib                   # 参考文献数据库（符合 GB/T 7714 规范）
 ├── LICENSE                          # 开源协议文件（MIT License）
 ├── attachments/                     # 学校官方规范与排版说明文档
 │   ├── 课程论文排版格式要求.md
 │   ├── 附件2：中央财经大学课程论文、报告、案例分析考核封面.pdf
 │   └── 附件3：课程论文、报告模板（参照本科生毕业论文模板）.pdf
+├── data/                            # 论文数据目录
+│   └── raw/                         # 原始数据文件（含 .gitkeep 占位）
 ├── figures/                         # 插图与学校标识素材
-│   ├── comparison/                  # README 排版效果对比图（由 main.pdf 与附件 3 渲染）
+│   ├── comparison/                  # README 排版效果对比图（130 dpi）
+│   │   ├── main-2.png ~ main-7.png  # 由 main.pdf 第 2–7 页渲染
+│   │   └── ref-1.png ~ ref-5.png    # 由附件 3 第 1–5 页渲染
 │   ├── logo/
 │   │   └── school_logo.png          # 中央财经大学校徽（封面专用）
 │   └── fig_dissatisfaction_comparison.pdf # 示例高清矢量对比柱状图（对齐附件3第4页）
@@ -104,7 +105,8 @@ xelatex -interaction=nonstopmode main.tex
 - **页面与行距**：A4 纸张，页边距上下 `2.54cm`、左右 `2.5cm`（`headheight=15pt`、`headsep=0.51cm`、`footskip=0.79cm`）；普通段落统一采用固定行距 `22bp`（对应 Word 固定值 22 磅）。
 - **页眉页脚**：摘要与目录页使用 `plain` 样式（罗马数字页码居中，无页眉）；正文及参考文献页使用 `body` 样式（阿拉伯数字页码居中，页眉居中显示论文题目并配 `0.75pt` 横线）。
 - **封面**：调用 `\makecover` 自动生成符合《附件2》规定的考核封面，包含校徽与下划线元信息框。
-- **中文摘要**：使用 `\begin{abstract} ... \end{abstract}` 环境，首行居中二号黑体论文大标题，紧接三号加粗“内容摘要”，固定行距 `22bp`，末尾附带加粗关键词。
+- **中文摘要**：使用 `\begin{abstract} ... \end{abstract}` 环境，首行居中二号黑体论文大标题（单独设置固定行距 `30bp`，避免两行标题过挤），题下空两行接三号加粗“内容摘要”，正文固定行距 `22bp`，末尾附带加粗关键词。
+- **目录样式**：通过 `titletoc` 自动排版，使用细匀且垂直居中的常规圆点引导线（`0.3em` 起始间距、`4pt` 点距、`\raisebox{0.5ex}{.}`），右侧页码使用常规字重对齐。
 - **英文摘要**（可选）：如课程需要英文摘要，可直接取消 `\makeenabstract{Abstract}{Keywords}` 注释。
 
 ### (3) 标题层级体系
