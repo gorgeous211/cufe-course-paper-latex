@@ -38,7 +38,7 @@
 \RequirePackage{float} % 浮动体支持
 \RequirePackage{tabularx} % 表格支持
 \RequirePackage{makecell} % 表格单元格支持
-\RequirePackage{varwidth} % 表格注释按内容宽度收缩并居中
+\RequirePackage{threeparttable} % 表格注释与表格等宽并左对齐
 \RequirePackage{nameref} % 引用标题名称
 \RequirePackage{listings} % 代码高亮支持
 \RequirePackage{xcolor} % 颜色支持
@@ -103,13 +103,16 @@
 \setlength{\textfloatsep}{\CUFE@line}
 \setlength{\dbltextfloatsep}{\CUFE@line}
 
-% 表格下方解释性“注”或“资料来源”：宋体五号、固定行距 22 磅、整体居中、内部左对齐
+% 表格下方解释性“注”或“资料来源”：宋体五号、固定行距 22 磅、严格顶格左对齐并与表格左边缘对齐（配合 threeparttable 使用）
 \newcommand{\tablenote}[1]{%
-  \par\noindent
-  {\centering
-    \begin{varwidth}{\linewidth}%
-      \raggedright\songti\zihao{5}\CUFEfixedleading #1\par
-    \end{varwidth}\par}}
+  \par\prevdepth\z@
+  {\ifx\TPT@hsize\@empty\else\TPT@hsize\fi
+   \noindent\parbox[t]{\hsize}{%
+     \raggedright\songti\zihao{5}\CUFEfixedleading
+     \setlength{\parindent}{0pt}%
+     \setlength{\parskip}{0pt}%
+     #1\par}%
+   \par}}
 
 \pagestyle{plain} % 只显示页码，不显示页眉
 
