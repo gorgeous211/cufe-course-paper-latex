@@ -137,7 +137,7 @@ xelatex -interaction=nonstopmode main.tex
   ```
 
 ### (7) 参考文献（BibLaTeX + GB/T 7714）
-参考文献收录于 [references.bib](references.bib)，涵盖专著 `[M]`、电子文献 `[EB/OL]`、期刊 `[J]`、报纸 `[N]`（需标注 `entrysubtype = {news}`）和译著等标准文献类型。模板采用 `biblatex` 顺序编码、左对齐编号制（`style=gb7714-2015ay, sorting=none, gbalign=left, gbcitelabel=parensqj`），单独成页排版，条目内及条目间固定行距 `22bp`，并已按规范调整期刊与电子文献的日期位置及末尾全角句点。正文通过 `\cite{key}` 引用，文末自动排版。
+参考文献收录于 [references.bib](references.bib)，涵盖专著 `[M]`、电子文献 `[EB/OL]`、期刊 `[J]`、报纸 `[N]`（需标注 `entrysubtype = {news}`）和译著等标准文献类型。模板采用 `biblatex` 按作者姓名首字母排序（先中文后英文，中文按拼音）、左对齐编号制（`style=gb7714-2015ay, sorting=gb7714-2015, sortlocale=zh__pinyin, gblanorder=chineseahead, gbalign=left, gbcitelabel=parensqj`），单独成页排版，条目内及条目间固定行距 `22bp`，并已按规范调整期刊与电子文献的日期位置及末尾全角句点。正文通过 `\cite{key}` 引用，文末自动排版。
 
 ---
 

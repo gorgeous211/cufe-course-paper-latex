@@ -44,10 +44,12 @@
 \RequirePackage[
   backend=biber,
   style=gb7714-2015ay,
-  sorting=none,
+  sorting=gb7714-2015,
+  sortlocale=zh__pinyin,
+  gblanorder=chineseahead,
   gbalign=left,
   gbcitelabel=parensqj
-]{biblatex} % 顺序编码，左对齐编号制参考文献
+]{biblatex} % 按作者姓名首字母排序（先中文后英文），左对齐编号制参考文献
 \IfFileExists{references.bib}{\addbibresource{references.bib}}{\addbibresource{bib/references.bib}} % 指定参考文献数据库文件
 
 % 字体设置
